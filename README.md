@@ -25,9 +25,9 @@ Organizr fronts most apps via nginx `auth_request` (`auth/*.conf`):
 
 | Include | Organizr group | Used by |
 |---------|----------------|---------|
-| `auth/admin.conf` | 0 Admin | UniFi, Notifiarr |
+| `auth/admin.conf` | 0 Admin | UniFi, Notifiarr, Z-Wave JS UI |
 | `auth/coadmin.conf` | 1 Co-Admin | — |
-| `auth/superuser.conf` | 2 Super User | Sonarr/Radarr/Lidarr/Readarr, Jackett, Prowlarr, Deluge, NZBGet |
+| `auth/superuser.conf` | 2 Super User | Sonarr/Radarr/Lidarr/Readarr, Jackett, Prowlarr, Deluge, NZBGet, Unpackerr |
 | `auth/poweruser.conf` | 3 Power User | Netdata, AWStats, Bazarr |
 | `auth/user.conf` | 4 User | SecuritySpy, YOURLS admin |
 | `auth/wideopen.conf` | 999 | Guests |
@@ -67,5 +67,5 @@ The live server copy is a git checkout. Never edit prod directly:
 and [YOURLS](https://yourls.org) are installed directly in the SWAG container
 under `www/` at `img/`, `wiki/`, and `yourls/` respectively. Everything else
 runs in its own container (custom bridge network, so Docker DNS resolves the
-`proxy.conf` names), except SecuritySpy and Home Assistant which run on other
-hosts on the LAN.
+`proxy.conf` names), except SecuritySpy, Home Assistant, and Z-Wave JS UI,
+which run on other hosts on the LAN.
